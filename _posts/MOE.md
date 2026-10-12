@@ -18,6 +18,12 @@ https://arxiv.org/abs/2603.07685
 
 deepep的细节，怎么实现low-latency、norm，通算融合的？
 
+# 完整流程
+
+<img width="2056" height="1332" alt="1040g3g8325f8kf79ka06jrm42p9hf1p0o6s81g0" src="https://github.com/user-attachments/assets/3bc684d4-0149-4426-a66b-40fa4d970e90" />
+
+这是vinilla的，norm模式和这个很像 第二次permute的时候去重了token。这两种都要all-gather获取元信息。
+
 ## permute，grouped gemm
 dispatch包含了permute，permute是目标expert的传输布局：
 ```
